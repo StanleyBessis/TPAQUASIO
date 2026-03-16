@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sio.aquasio.HelloController">
+    <children>
+        <HBox alignment="CENTER" prefHeight="70.0" prefWidth="900.0" style="-fx-background-color: #3498db;">
+            <children>
+                <Label text="AquaSIO - Qualité de l'eau" textFill="WHITE"><font><Font name="System Bold" size="24.0" /></font></Label>
+            </children>
+        </HBox>
+        <HBox layoutY="80.0" prefHeight="250.0" prefWidth="900.0" spacing="15.0">
+            <padding><Insets left="15.0" right="15.0" /></padding>
+            <children>
+                <VBox spacing="5.0">
+                    <children><Label text="Quartiers" /><TableView fx:id="tvQuartiers" onMouseClicked="#tvQuartiersClicked" prefWidth="250.0"><columns><TableColumn fx:id="tcIdQuartier" text="ID" /><TableColumn fx:id="tcNomQuartier" prefWidth="168.0" text="Nom" /></columns></TableView></children>
+                </VBox>
+                <VBox spacing="5.0">
+                    <children><Label text="Points de Prélèvement" /><TableView fx:id="tvPoints" onMouseClicked="#tvPointsClicked" prefWidth="250.0"><columns><TableColumn fx:id="tcIdPoint" text="ID" /><TableColumn fx:id="tcEmplacement" prefWidth="168.0" text="Emplacement" /></columns></TableView></children>
+                </VBox>
+                <VBox spacing="5.0">
+                    <children><Label text="Analyses" /><TableView fx:id="tvAnalyses" prefWidth="340.0"><columns><TableColumn fx:id="tcDate" text="Date" /><TableColumn fx:id="tcPH" prefWidth="258.0" text="Valeur pH" /></columns></TableView></children>
+                </VBox>
+            </children>
+        </HBox>
+        <VBox layoutX="15.0" layoutY="350.0" prefHeight="150.0" prefWidth="870.0" spacing="15.0" style="-fx-border-color: grey; -fx-padding: 10;">
+            <children>
+                <HBox spacing="20.0">
+                    <children>
+                        <TextField fx:id="txtMoyenne" editable="false" promptText="Moyenne pH" />
+                        <TextField fx:id="txtEtat" editable="false" promptText="État de l'eau" />
+                        <DatePicker fx:id="dpDate" promptText="Date Analyse" />
+                        <TextField fx:id="txtNouveauPH" promptText="Valeur pH (0-14)" />
+                    </children>
+                </HBox>
+                <Button fx:id="btnAjouter" onAction="#btnAjouterClicked" prefHeight="40.0" prefWidth="850.0" style="-fx-background-color: #3498db;" text="Enregistrer l'analyse" textFill="WHITE" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
